@@ -15,6 +15,10 @@ class UNIVERSALGAMEUI_API UUGCUISubsystem : public ULocalPlayerSubsystem
 {
     GENERATED_BODY()
 public:
+    /** 宿主启用自动模式后跟踪本地玩家控制器和换图。
+     * @param Collection UE 创建的子系统集合。
+     */
+    virtual void Initialize(FSubsystemCollectionBase& Collection) override;
     virtual void Deinitialize() override;
     /** 由本地控制器在世界就绪时调用，初始化本世界菜单和数据订阅。 */
     UFUNCTION(BlueprintCallable, Category = "UGC")
@@ -77,6 +81,18 @@ private:
     UPROPERTY(Transient)
     TArray<TObjectPtr<UUGCPage>> Stack;
     TFunction<void(bool)> Callback;
+    /** 仅挂载已配置的关卡，不接管其他世界。
+     * @param Delta 当前帧间隔，单位为秒。
+     */
+    bool AttachOnReady(float Delta);
+    void DetachAutoInput();
+    FTSTicker::FDelegateHandle AutoTimer;
+    TWeakObjectPtr<APlayerController> AutoController;
+    TWeakObjectPtr<UWorld> AutoWorld;
+    UPROPERTY(Transient)
+    TObjectPtr<class UInputMappingContext> PauseContext;
+    UPROPERTY(Transient)
+    TObjectPtr<class UEnhancedInputComponent> PauseInput;
     FTSTicker::FDelegateHandle Timer;
     bool bPausedByUI = false;
     bool bLastPad = false;

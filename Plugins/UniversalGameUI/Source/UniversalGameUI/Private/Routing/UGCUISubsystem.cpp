@@ -11,6 +11,9 @@
 #include "EnhancedInputSubsystems.h"
 #include "NativeGameplayTags.h"
 #include "InputAction.h"
+#include "EnhancedInputComponent.h"
+#include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
 
 UE_DEFINE_GAMEPLAY_TAG_STATIC(TAG_UGC_Main, "UI.State.MainMenu");
 UE_DEFINE_GAMEPLAY_TAG_STATIC(TAG_UGC_Play, "UI.State.Playing");
@@ -26,8 +29,71 @@ UUGCInputData::UUGCInputData()
     EnhancedInputBackAction = Settings->CancelAction.LoadSynchronous();
 }
 
+void UUGCUISubsystem::Initialize(FSubsystemCollectionBase& Collection)
+{
+    Super::Initialize(Collection);
+    if (GetDefault<UUGCUISettings>()->bAutoStartUI)
+        AutoTimer = FTSTicker::GetCoreTicker().AddTicker(
+            FTickerDelegate::CreateUObject(this, &ThisClass::AttachOnReady), 0.1f);
+}
+
+/** 在 BeginPlay 和输入初始化完成后挂载一次。换图时移除安装器启用的临时映射。
+ * @param Delta 轮询间隔，单位为秒。
+ */
+bool UUGCUISubsystem::AttachOnReady(float Delta)
+{
+    auto* World = GetWorld();
+    auto* PC = World ? GetLocalPlayer()->GetPlayerController(World) : nullptr;
+    if (!World || !World->IsGameWorld() || !World->HasBegunPlay() || !PC || !PC->HasActorBegunPlay())
+        return true;
+    if (AutoWorld.Get() == World && AutoController.Get() == PC)
+        return true;
+    DetachAutoInput();
+    Clear();
+    AutoWorld = World;
+    AutoController = PC;
+    auto* Saves = GetLocalPlayer()->GetGameInstance()->GetSubsystem<UUGCSaveSubsystem>();
+    const FString Map = UWorld::RemovePIEPrefix(World->GetOutermost()->GetName());
+    if (!Saves || (!Saves->IsPlaying() && Map != UUGCDeveloperSettings::Get()->MainMenu.GetLongPackageName()))
+        return true;
+    StartUI();
+    auto* Input = GetLocalPlayer()->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>();
+    if (Input && Saves->IsPlaying())
+    {
+        PauseContext = NewObject<UInputMappingContext>(this);
+        auto* Action = NewObject<UInputAction>(PauseContext);
+        PauseContext->MapKey(Action, EKeys::P);
+        PauseContext->MapKey(Action, EKeys::Gamepad_Special_Right);
+        PauseInput = NewObject<UEnhancedInputComponent>(PC);
+        PauseInput->RegisterComponent();
+        PauseInput->BindAction(Action, ETriggerEvent::Started, this, &ThisClass::TogglePause);
+        PC->PushInputComponent(PauseInput);
+        Input->AddMappingContext(PauseContext, 1);
+    }
+    UE_LOG(LogTemp, Display, TEXT("UGC Auto UI: %s"), *Map);
+    return true;
+}
+
+/** 只清理自动模式添加的输入组件和上下文。 */
+void UUGCUISubsystem::DetachAutoInput()
+{
+    if (PauseContext)
+        if (auto* Input = GetLocalPlayer()->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
+            Input->RemoveMappingContext(PauseContext);
+    if (IsValid(PauseInput))
+    {
+        if (AutoController.IsValid())
+            AutoController->PopInputComponent(PauseInput);
+        PauseInput->DestroyComponent();
+    }
+    PauseInput = nullptr;
+    PauseContext = nullptr;
+}
+
 void UUGCUISubsystem::Deinitialize()
 {
+    FTSTicker::GetCoreTicker().RemoveTicker(AutoTimer);
+    DetachAutoInput();
     Clear();
     Super::Deinitialize();
 }

@@ -14,6 +14,9 @@ class UNIVERSALGAMEUI_API UUGCUISettings : public UDeveloperSettings
 {
     GENERATED_BODY()
 public:
+    /** 仅在宿主主动启用时自动挂载菜单和游戏 HUD。 */
+    UPROPERTY(Config, EditAnywhere, Category = "Navigation")
+    bool bAutoStartUI = false;
     /** 菜单导航期间启用。 */
     UPROPERTY(Config, EditAnywhere, Category = "Navigation")
     TSoftObjectPtr<class UInputMappingContext> MenuContext;

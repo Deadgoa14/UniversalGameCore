@@ -52,6 +52,9 @@ public:
                  TEXT("默认菜单和控件使用的高亮颜色。"));
         Property(Type, TEXT("Brand"), TEXT("UGC Appearance"), TEXT("Brand Name"), TEXT("品牌名称"),
                  TEXT("Heading displayed in the main menu."), TEXT("主菜单显示的标题名称。"));
+        Property(Type, TEXT("bAutoStartUI"), TEXT("UGC Navigation"), TEXT("Start UI automatically"), TEXT("自动挂载界面"),
+                 TEXT("Open UI on the configured maps. P or gamepad Menu opens pause."),
+                 TEXT("在指定地图自动挂载界面。按 P 或手柄菜单键暂停。"));
         Property(Type, TEXT("MenuContext"), TEXT("UGC Navigation"), TEXT("Menu Mapping Context"), TEXT("菜单映射上下文"),
                  TEXT("Active during menu navigation."), TEXT("菜单导航期间启用。"));
         Property(Type, TEXT("AcceptAction"), TEXT("UGC Navigation"), TEXT("Accept Action"), TEXT("确认动作"),

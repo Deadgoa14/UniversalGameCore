@@ -31,6 +31,11 @@ for folder in sorted((root/'Plugins').glob('*/*.uplugin')):
     pack(name,[(f,rel) for f,rel in plugins if rel.parts[0]==name])
 pack('UniversalGameMVVM-Optional',list(plugin_files(root/'Optional')))
 pack('UniversalGameStarter-Source',[(f,Path('UniversalGameStarter')/rel) for f,rel in example_files()])
+if '--installer' in sys.argv:
+    import subprocess
+    subprocess.run([sys.executable,root/'Installer/build.py'],check=True)
+    pack('UniversalGameInstaller-Win64',[(out/'UniversalGameInstaller.exe',Path('UniversalGameInstaller.exe')),
+                                      (root/'docs/安装器.md',Path('安装说明.md'))])
 if '--windows' in sys.argv:
     stage=sample/'Saved/StagedBuilds/Windows'
     assert (stage/'UniversalGameStarter.exe').exists()
