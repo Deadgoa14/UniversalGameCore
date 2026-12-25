@@ -1,0 +1,5 @@
+Name,English,Chinese,Target,Mode,PlatformId,bHidden
+FirstRun,Enter the training grounds,初次踏入练习场,1,Unlock,UGC_FIRST_RUN,False
+GemHunter,Find your first crystal,拾取第一枚水晶,1,Unlock,UGC_FIRST_GEM,False
+Trailblazer,Travel 30 meters in one run,单局移动 30 米,30,Highest,UGC_TRAVEL_30,False
+Veteran,Start three adventures,开始三次冒险,3,Add,UGC_THREE_RUNS,False

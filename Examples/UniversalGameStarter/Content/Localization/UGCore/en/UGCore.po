@@ -1,0 +1,533 @@
+﻿# UGCore English translation.
+# Fill out your copyright notice in the Description page of Project Settings.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: UGCore\n"
+"POT-Creation-Date: 2026-12-20 10:27\n"
+"PO-Revision-Date: 2026-12-20 10:27\n"
+"Language-Team: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Key:	Applied
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Applied"
+msgid "Changes applied"
+msgstr "Changes applied"
+
+#. Key:	Apply
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Apply"
+msgid "Apply"
+msgstr "Apply"
+
+#. Key:	Back
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Back"
+msgid "Back"
+msgstr "Back"
+
+#. Key:	Backwards
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Backwards"
+msgid "Move back"
+msgstr "Move back"
+
+#. Key:	BGM
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,BGM"
+msgid "BGM Volume"
+msgstr "BGM Volume"
+
+#. Key:	Bindings
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Bindings"
+msgid "Input Rebinding"
+msgstr "Input Rebinding"
+
+#. Key:	Blur
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Blur"
+msgid "Motion blur"
+msgstr "Motion blur"
+
+#. Key:	Borderless
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Borderless"
+msgid "Borderless fullscreen"
+msgstr "Borderless fullscreen"
+
+#. Key:	Busy
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Busy"
+msgid "Working…"
+msgstr "Working…"
+
+#. Key:	Camera
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Camera"
+msgid "Camera"
+msgstr "Camera"
+
+#. Key:	Cancel
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Cancel"
+msgid "Cancel"
+msgstr "Cancel"
+
+#. Key:	Capture
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Capture"
+msgid "Press a key or button  /  Back to cancel"
+msgstr "Press a key or button  /  Back to cancel"
+
+#. Key:	Chinese
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Chinese"
+msgid "Simplified Chinese"
+msgstr "Simplified Chinese"
+
+#. Key:	Collected
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Collected"
+msgid "Crystal collected"
+msgstr "Crystal collected"
+
+#. Key:	Confirm
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Confirm"
+msgid "Confirm"
+msgstr "Confirm"
+
+#. Key:	Conflict
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Conflict"
+msgid "Already assigned to {0}"
+msgstr "Already assigned to {0}"
+
+#. Key:	Controls
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Controls"
+msgid "Move   {0}     Collect   {1}     Pause   {2}"
+msgstr "Move   {0}     Collect   {1}     Pause   {2}"
+
+#. Key:	Corrupt
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Corrupt"
+msgid "Unreadable save"
+msgstr "Unreadable save"
+
+#. Key:	Desktop
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Desktop"
+msgid "Desktop"
+msgstr "Desktop"
+
+#. Key:	Discard
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Discard"
+msgid "Discard unsaved changes?"
+msgstr "Discard unsaved changes?"
+
+#. Key:	Empty
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Empty"
+msgid "Empty"
+msgstr "Empty"
+
+#. Key:	English
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,English"
+msgid "English"
+msgstr "English"
+
+#. Key:	Failed
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Failed"
+msgid "Operation failed. Please try again."
+msgstr "Operation failed. Please try again."
+
+#. Key:	Forward
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Forward"
+msgid "Move forward"
+msgstr "Move forward"
+
+#. Key:	Fullscreen
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Fullscreen"
+msgid "Fullscreen"
+msgstr "Fullscreen"
+
+#. Key:	Gamepad
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Gamepad"
+msgid "Gamepad"
+msgstr "Gamepad"
+
+#. Key:	Goal
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Goal"
+msgid "Approach the crystal"
+msgstr "Approach the crystal"
+
+#. Key:	Graphic
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Graphic"
+msgid "Graphic"
+msgstr "Graphic"
+
+#. Key:	Hint
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Hint"
+msgid "Arrows   Navigate       Enter   Select       Esc   Back"
+msgstr "Arrows   Navigate       Enter   Select       Esc   Back"
+
+#. Key:	Incompatible
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Incompatible"
+msgid "Incompatible save"
+msgstr "Incompatible save"
+
+#. Key:	Interact
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Interact"
+msgid "Collect"
+msgstr "Collect"
+
+#. Key:	Keyboard
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Keyboard"
+msgid "Keyboard & mouse"
+msgstr "Keyboard & mouse"
+
+#. Key:	Language
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Language"
+msgid "Language"
+msgstr "Language"
+
+#. Key:	Left
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Left"
+msgid "Move left"
+msgstr "Move left"
+
+#. Key:	Listen
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Listen"
+msgid "Play sample"
+msgstr "Play sample"
+
+#. Key:	Load
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Load"
+msgid "Load"
+msgstr "Load"
+
+#. Key:	LoadQ
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,LoadQ"
+msgid "Replace current progress?"
+msgstr "Replace current progress?"
+
+#. Key:	LoadSave
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,LoadSave"
+msgid "Load / Save"
+msgstr "Load / Save"
+
+#. Key:	Main
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Main"
+msgid "Main Menu"
+msgstr "Main Menu"
+
+#. Key:	Master
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Master"
+msgid "Main Volume"
+msgstr "Main Volume"
+
+#. Key:	Menu
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Menu"
+msgid "Home"
+msgstr "Home"
+
+#. Key:	Mode
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Mode"
+msgid "Display mode"
+msgstr "Display mode"
+
+#. Key:	NoSave
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,NoSave"
+msgid "Start a game to save progress."
+msgstr "Start a game to save progress."
+
+#. Key:	Off
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Off"
+msgid "Off"
+msgstr "Off"
+
+#. Key:	On
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,On"
+msgid "On"
+msgstr "On"
+
+#. Key:	Overwrite
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Overwrite"
+msgid "Overwrite this save?"
+msgstr "Overwrite this save?"
+
+#. Key:	PadHint
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,PadHint"
+msgid "D-pad   Navigate       A   Select       B   Back"
+msgstr "D-pad   Navigate       A   Select       B   Back"
+
+#. Key:	PadTabs
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,PadTabs"
+msgid "LB / RB    Switch tab"
+msgstr "LB / RB    Switch tab"
+
+#. Key:	Pause
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Pause"
+msgid "Pause"
+msgstr "Pause"
+
+#. Key:	Playground
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Playground"
+msgid "Training grounds"
+msgstr "Training grounds"
+
+#. Key:	Quit
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Quit"
+msgid "Quit Game"
+msgstr "Quit Game"
+
+#. Key:	QuitQ
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,QuitQ"
+msgid "Quit the game?"
+msgstr "Quit the game?"
+
+#. Key:	Ready
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Ready"
+msgid "Select an option"
+msgstr "Select an option"
+
+#. Key:	Reserved
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Reserved"
+msgid "Reserved key or wrong device"
+msgstr "Reserved key or wrong device"
+
+#. Key:	Reset
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Reset"
+msgid "Restore defaults"
+msgstr "Restore defaults"
+
+#. Key:	ResetOne
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,ResetOne"
+msgid "Reset selected"
+msgstr "Reset selected"
+
+#. Key:	Resolution
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Resolution"
+msgid "Resolution"
+msgstr "Resolution"
+
+#. Key:	RestoreError
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,RestoreError"
+msgid "Restore failed. Return to the main menu."
+msgstr "Restore failed. Return to the main menu."
+
+#. Key:	Resume
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Resume"
+msgid "Resume"
+msgstr "Resume"
+
+#. Key:	ReturnQ
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,ReturnQ"
+msgid "Return to the main menu? Unsaved progress will be lost."
+msgstr "Return to the main menu? Unsaved progress will be lost."
+
+#. Key:	Right
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Right"
+msgid "Move right"
+msgstr "Move right"
+
+#. Key:	Save
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Save"
+msgid "Save"
+msgstr "Save"
+
+#. Key:	Saved
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Saved"
+msgid "Saved"
+msgstr "Saved"
+
+#. Key:	Sensitivity
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Sensitivity"
+msgid "Camera sensitivity"
+msgstr "Camera sensitivity"
+
+#. Key:	Settings
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Settings"
+msgid "Settings"
+msgstr "Settings"
+
+#. Key:	SFX
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,SFX"
+msgid "SFX Volume"
+msgstr "SFX Volume"
+
+#. Key:	Slot
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Slot"
+msgid "Slot {0}"
+msgstr "Slot {0}"
+
+#. Key:	SlotInfo
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,SlotInfo"
+msgid "{0}    /    {1} min"
+msgstr "{0}    /    {1} min"
+
+#. Key:	Start
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Start"
+msgid "Start Game"
+msgstr "Start Game"
+
+#. Key:	Tabs
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Tabs"
+msgid "Tab / Shift + Tab    Switch tab"
+msgstr "Tab / Shift + Tab    Switch tab"
+
+#. Key:	Unavailable
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Unavailable"
+msgid "Unavailable"
+msgstr "Unavailable"
+
+#. Key:	Video
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Video"
+msgid "Keep these display settings?  {0} s"
+msgstr "Keep these display settings?  {0} s"
+
+#. Key:	Volume
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Volume"
+msgid "Volume"
+msgstr "Volume"
+
+#. Key:	Windowed
+#. SourceLocation:	/Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+#: /Game/UniversalGameStarter/Framework/Text/ST_UGC_UI.ST_UGC_UI
+msgctxt "UGCore,Windowed"
+msgid "Windowed"
+msgstr "Windowed"
+

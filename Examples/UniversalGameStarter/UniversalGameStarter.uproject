@@ -1,0 +1,81 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Category": "",
+  "Description": "",
+  "Modules": [
+    {
+      "Name": "StarterTools",
+      "Type": "Editor",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "UniversalGameStarter",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "AllToolsets",
+      "Enabled": false
+    },
+    {
+      "Name": "Metasound",
+      "Enabled": false
+    },
+    {
+      "Name": "UniversalGameCore",
+      "Enabled": true
+    },
+    {
+      "Name": "EnhancedInput",
+      "Enabled": true
+    },
+    {
+      "Name": "CommonUI",
+      "Enabled": true
+    },
+    {
+      "Name": "PythonScriptPlugin",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "EditorScriptingUtilities",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
+      "Name": "UniversalActorPool",
+      "Enabled": true
+    },
+    {
+      "Name": "UniversalGameData",
+      "Enabled": true
+    },
+    {
+      "Name": "UniversalAchievements",
+      "Enabled": true
+    },
+    {
+      "Name": "UniversalHotUpdate",
+      "Enabled": true
+    },
+    {
+      "Name": "UniversalGameUI",
+      "Enabled": true
+    },
+    {
+      "Name": "StarterPoolDemo",
+      "Enabled": true
+    }
+  ],
+  "AdditionalPluginDirectories": [
+    "../../Plugins"
+  ]
+}

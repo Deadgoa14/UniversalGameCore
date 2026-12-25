@@ -1,0 +1,10 @@
+BasedOnStyle: Microsoft
+UseTab: Never
+IndentWidth: 4
+ColumnLimit: 120
+SortIncludes: Never
+AccessModifierOffset: -4
+PointerAlignment: Left
+AllowShortFunctionsOnASingleLine: InlineOnly
+AllowShortIfStatementsOnASingleLine: Never
+StatementMacros: [UPROPERTY, UFUNCTION, USTRUCT, UCLASS, UINTERFACE, UENUM, GENERATED_BODY, IMPLEMENT_SIMPLE_AUTOMATION_TEST, DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam, DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams]

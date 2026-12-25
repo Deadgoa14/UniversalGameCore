@@ -1,0 +1,8 @@
+* text=auto
+*.uasset binary
+*.umap binary
+*.locres binary
+*.locmeta binary
+*.png binary
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

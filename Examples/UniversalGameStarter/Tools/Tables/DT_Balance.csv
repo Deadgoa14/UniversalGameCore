@@ -1,0 +1,4 @@
+Name,Value,Minimum,Maximum
+MoveSpeed,465,100,900
+PickupRadius,190,50,500
+CameraDistance,1190,600,1800

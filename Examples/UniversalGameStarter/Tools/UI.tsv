@@ -1,0 +1,74 @@
+Start	Start Game	开始游戏
+LoadSave	Load / Save	读取与保存
+Settings	Settings	设置
+Quit	Quit Game	退出游戏
+QuitQ	Quit the game?	确认退出游戏？
+ReturnQ	Return to the main menu? Unsaved progress will be lost.	返回主菜单？未保存的进度会丢失。
+Main	Main Menu	主菜单
+Pause	Pause	暂停
+Resume	Resume	继续游戏
+Confirm	Confirm	确认
+Cancel	Cancel	取消
+Back	Back	返回
+Language	Language	语言
+Bindings	Input Rebinding	按键绑定
+Volume	Volume	音量
+Graphic	Graphic	图形
+Master	Main Volume	总音量
+SFX	SFX Volume	音效音量
+BGM	BGM Volume	音乐音量
+Mode	Display mode	显示模式
+Resolution	Resolution	分辨率
+Windowed	Windowed	窗口
+Fullscreen	Fullscreen	全屏
+Borderless	Borderless fullscreen	无边框全屏
+Blur	Motion blur	动态模糊
+On	On	开启
+Off	Off	关闭
+Apply	Apply	应用
+Reset	Restore defaults	恢复默认
+ResetOne	Reset selected	重置选中项
+Discard	Discard unsaved changes?	放弃未应用的更改？
+Video	Keep these display settings?  {0} s	保留当前显示设置？  {0} 秒
+English	English	英语
+Chinese	Simplified Chinese	简体中文
+Forward	Move forward	向前
+Backwards	Move back	向后
+Left	Move left	向左
+Right	Move right	向右
+Interact	Collect	拾取
+Keyboard	Keyboard & mouse	键盘与鼠标
+Gamepad	Gamepad	手柄
+Conflict	Already assigned to {0}	按键已分配给 {0}
+Reserved	Reserved key or wrong device	保留按键或设备不匹配
+Capture	Press a key or button  /  Back to cancel	请按下新按键，返回键取消
+Empty	Empty	空槽
+Corrupt	Unreadable save	存档损坏
+Incompatible	Incompatible save	存档版本或类型不兼容
+Save	Save	保存
+Load	Load	读取
+Overwrite	Overwrite this save?	确认覆盖此存档？
+LoadQ	Replace current progress?	确认替换当前进度？
+NoSave	Start a game to save progress.	进入游戏后可保存进度。
+Busy	Working…	处理中…
+Failed	Operation failed. Please try again.	操作失败，请重试。
+Saved	Saved	保存成功
+Applied	Changes applied	已应用设置
+Slot	Slot {0}	存档 {0}
+Hint	Arrows   Navigate       Enter   Select       Esc   Back	方向键   导航       回车   确认       Esc   返回
+PadHint	D-pad   Navigate       A   Select       B   Back	方向键   导航       A   确认       B   返回
+Tabs	Tab / Shift + Tab    Switch tab	Tab / Shift + Tab    切换页签
+PadTabs	LB / RB    Switch tab	LB / RB    切换页签
+Controls	Move   {0}     Collect   {1}     Pause   {2}	移动   {0}     拾取   {1}     暂停   {2}
+Collected	Crystal collected	已获得水晶
+Goal	Approach the crystal	靠近水晶
+Camera	Camera	镜头
+Sensitivity	Camera sensitivity	镜头灵敏度
+Playground	Training grounds	练习场
+Desktop	Desktop	桌面
+Unavailable	Unavailable	不可用
+SlotInfo	{0}    /    {1} min	{0}    /    {1} 分钟
+RestoreError	Restore failed. Return to the main menu.	恢复失败，请返回主菜单。
+Listen	Play sample	试听
+Menu	Home	首页
+Ready	Select an option	请选择
