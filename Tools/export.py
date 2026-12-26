@@ -41,6 +41,6 @@ if '--windows' in sys.argv:
     assert (stage/'UniversalGameStarter.exe').exists()
     pack('UniversalGameStarter-Win64',[(f,Path('UniversalGameStarter')/f.relative_to(stage)) for f in stage.rglob('*') if f.is_file() and f.suffix not in ['.pdb','.map'] and not f.name.startswith('Manifest_') and 'Saved' not in f.relative_to(stage).parts])
 with (out/'SHA256.txt').open('w',encoding='utf8') as fp:
-    for path in sorted(out.glob('*.zip')):
+    for path in sorted([*out.glob('*.zip'),*out.glob('UniversalGameInstaller.exe')]):
         with path.open('rb') as src:
             fp.write(hashlib.file_digest(src,'sha256').hexdigest()+'  '+path.name+'\n')

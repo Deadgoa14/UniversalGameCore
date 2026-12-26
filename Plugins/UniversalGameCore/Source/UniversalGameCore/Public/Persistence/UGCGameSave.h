@@ -47,6 +47,12 @@ public:
     FDateTime SavedAt;
     UPROPERTY(BlueprintReadOnly, Category = "UGC")
     double Seconds = 0;
+    /** 可选插件按稳定名称保存独立数据。旧槽无此字段时使用空表。 */
+    UPROPERTY()
+    TMap<FName, FString> ModuleData;
+    /** 可供条件判断及任务奖励读取的槽内整数，例如声望和金币。 */
+    UPROPERTY(BlueprintReadOnly, Category = "UGC")
+    TMap<FName, int32> StoryValues;
 };
 
 /** 项目用户偏好的扩展点。不要在这里复制键位或显示器的原生配置。 */

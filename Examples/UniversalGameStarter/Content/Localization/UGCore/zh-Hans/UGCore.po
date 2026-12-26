@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: UGCore\n"
-"POT-Creation-Date: 2026-12-20 10:27\n"
-"PO-Revision-Date: 2026-12-20 10:27\n"
+"POT-Creation-Date: 2026-12-26 07:48\n"
+"PO-Revision-Date: 2026-12-26 07:48\n"
 "Language-Team: \n"
 "Language: zh-Hans\n"
 "MIME-Version: 1.0\n"
@@ -530,4 +530,158 @@ msgstr "音量"
 msgctxt "UGCore,Windowed"
 msgid "Windowed"
 msgstr "窗口"
+
+#. Key:	Abandon
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Abandon"
+msgid "Abandon quest"
+msgstr "放弃任务"
+
+#. Key:	Accepted
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Accepted"
+msgid "Follow the blue glow, then return to me."
+msgstr "沿蓝光寻找水晶，找到后回来交给我。"
+
+#. Key:	Coins
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Coins"
+msgid "Coins"
+msgstr "金币"
+
+#. Key:	Done
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Done"
+msgid "Thanks to you, the ships can find their way home."
+msgstr "多亏了你，船只又能找到回家的路了。"
+
+#. Key:	EmptyLog
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,EmptyLog"
+msgid "No conversations yet"
+msgstr "暂无对话"
+
+#. Key:	Finished
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Finished"
+msgid "Completed"
+msgstr "已完成"
+
+#. Key:	Give
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Give"
+msgid "Hand over the crystal"
+msgstr "交付水晶"
+
+#. Key:	History
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,History"
+msgid "Conversation history"
+msgstr "对话历史"
+
+#. Key:	Journal
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Journal"
+msgid "Quest journal"
+msgstr "任务日志"
+
+#. Key:	Keeper
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Keeper"
+msgid "Lantern keeper"
+msgstr "守灯人"
+
+#. Key:	Next
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Next"
+msgid "Continue"
+msgstr "继续"
+
+#. Key:	No
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,No"
+msgid "Maybe later."
+msgstr "我再想想。"
+
+#. Key:	Offer
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Offer"
+msgid "The beacon has gone dark. Will you bring back the blue crystal?"
+msgstr "灯塔熄灭了。你愿意帮我找回蓝色水晶吗？"
+
+#. Key:	OfferHint
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,OfferHint"
+msgid "Visit the keeper by the amber lantern"
+msgstr "拜访琥珀色灯笼旁的守灯人"
+
+#. Key:	Return
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Return"
+msgid "Return to the keeper"
+msgstr "返回守灯人处"
+
+#. Key:	Reward
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Reward"
+msgid "The beacon shines again. Here are 100 coins."
+msgstr "灯塔重新亮起了。收下这 100 枚金币吧。"
+
+#. Key:	Search
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Search"
+msgid "Collect the crystal"
+msgstr "收集水晶"
+
+#. Key:	Submit
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Submit"
+msgid "Give the crystal to the keeper?"
+msgstr "将水晶交给守灯人吗？"
+
+#. Key:	Talk
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Talk"
+msgid "Talk to the keeper"
+msgstr "与守灯人对话"
+
+#. Key:	Title
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Title"
+msgid "Light the beacon"
+msgstr "点亮灯塔"
+
+#. Key:	Waiting
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Waiting"
+msgid "The beacon still needs that crystal."
+msgstr "灯塔还等着那颗水晶。"
+
+#. Key:	Yes
+#. SourceLocation:	/Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+#: /Game/UniversalGameStarter/Story/ST_Keeper.ST_Keeper
+msgctxt "StarterKeeper,Yes"
+msgid "I will find the crystal."
+msgstr "我去找水晶。"
 

@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "CommonActivatableWidget.h"
 #include "GameplayTagContainer.h"
+#include "Styling/SlateBrush.h"
 #include "UGCPage.generated.h"
 
 class UUGCMenuViewModel;
@@ -53,4 +54,6 @@ private:
     void MoveCursor(int32 Delta);
     UPROPERTY(Transient)
     TObjectPtr<UNativeWidgetHost> Host;
+    UPROPERTY(Transient)
+    FSlateBrush SpeakerBrush;
 };

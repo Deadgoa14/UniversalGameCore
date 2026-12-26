@@ -3,6 +3,7 @@ from pathlib import Path
 import json, re
 root=Path(__file__).resolve().parents[1]
 rows=[line.split('\t') for line in (root/'Tools/UI.tsv').read_text(encoding='utf-8-sig').splitlines()]
+rows += [line.split('\t') for line in (root/'Tools/Story.tsv').read_text(encoding='utf-8-sig').splitlines()]
 po=root/'Content/Localization/UGCore/zh-Hans/UGCore.po'
 text=po.read_text(encoding='utf-8-sig')
 for key,source,translated in rows:

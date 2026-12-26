@@ -14,7 +14,7 @@ internal sealed partial class Setup
     static void WriteAtomic(string path,byte[] data,bool exists)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path));
-        var temp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+        var temp=Path.Combine(Path.GetDirectoryName(path),Path.GetRandomFileName());
         try
         {
             File.WriteAllBytes(temp,data);
@@ -60,9 +60,18 @@ internal sealed partial class Setup
             var written=new List<string>();
             try
             {
+                var manifest=new List<string>();
                 foreach(var key in Changes.Keys)
-                    if(Before[key]!=null)WriteAtomic(Path.Combine(Backup,"original",key),Before[key],false);
-                File.WriteAllLines(Path.Combine(Backup,"changes.txt"),Changes.Keys.Select(k=>(Before[k]==null?"NEW  ":"EDIT ")+k),Encoding.UTF8);
+                {
+                    if(Before[key]==null){manifest.Add("NEW  "+key);continue;}
+                    string copy=Path.Combine("original",key);
+                    // 深层工程中缩短备份名称，清单记录原路径与备份的对应关系。
+                    if(Path.Combine(Backup,copy).Length>=240)
+                        copy=Path.Combine("original","file-"+manifest.Count+".bak");
+                    WriteAtomic(Path.Combine(Backup,copy),Before[key],false);
+                    manifest.Add("EDIT "+key+"  <-  "+copy);
+                }
+                File.WriteAllLines(Path.Combine(Backup,"changes.txt"),manifest,Encoding.UTF8);
                 foreach(var pair in Changes)
                 {
                     var file=Local(pair.Key);

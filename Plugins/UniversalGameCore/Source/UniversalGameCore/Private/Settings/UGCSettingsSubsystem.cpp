@@ -1,4 +1,6 @@
 #include "Settings/UGCSettingsSubsystem.h"
+#include "UObject/UObjectGlobals.h"
+#include "Engine/World.h"
 #include "Config/UGCDeveloperSettings.h"
 #include "Persistence/UGCSaveStore.h"
 #include "GameFramework/GameUserSettings.h"
@@ -54,6 +56,10 @@ void UUGCSettingsSubsystem::RequestCommit()
 void UUGCSettingsSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
     Super::Initialize(Collection);
+    // Controller::BeginPlay 有时早于世界开始播放。换图完成后立即重新提交混音。
+    FCoreUObjectDelegates::PostLoadMapWithWorld.AddWeakLambda(this, [this](UWorld* Loaded) {
+        if (Loaded && Loaded==GetWorld() && Loaded->IsGameWorld()) WorldReady();
+    });
     const auto Class = UUGCDeveloperSettings::Get()->PreferencesSaveClass;
     FPreferenceStore::LoadAsync(PreferenceSlot, 0, Class,
                                 [Weak = TWeakObjectPtr(this), Class](EUGCResult Result, UUGCPreferencesSave* Data) {
@@ -75,6 +81,7 @@ void UUGCSettingsSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 
 void UUGCSettingsSubsystem::Deinitialize()
 {
+    FCoreUObjectDelegates::PostLoadMapWithWorld.RemoveAll(this);
     bShutdown = true;
     FinishVideoPreview(false);
     Super::Deinitialize();

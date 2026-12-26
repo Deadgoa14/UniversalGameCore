@@ -1,0 +1,32 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "Universal Quest",
+  "Description": "Event driven objectives, branches and rewards",
+  "Category": "Universal",
+  "EnabledByDefault": false,
+  "CanContainContent": false,
+  "Modules": [
+    {
+      "Name": "UniversalQuest",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "UniversalQuestEditor",
+      "Type": "Editor",
+      "LoadingPhase": "PostEngineInit"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "UniversalGameEvents",
+      "Enabled": true
+    },
+    {
+      "Name": "UniversalGameCore",
+      "Enabled": true
+    }
+  ]
+}

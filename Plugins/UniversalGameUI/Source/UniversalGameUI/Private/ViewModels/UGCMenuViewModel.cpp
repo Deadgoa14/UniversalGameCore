@@ -46,7 +46,7 @@ void UUGCMenuViewModel::Populate(FName Route)
         Add("LoadSave");
         Add("Settings", FText(), Prefs->bReady);
         for (const auto& Section : Sections)
-            if ((Home || Section.bShowInPause) && Section.Title)
+            if ((Home ? Section.bShowOnMain : Section.bShowInPause) && Section.Title)
                 Add(Section.Route.GetTagName(), FText(), true, false, -1, Section.Title());
         Add(Home ? "Quit" : "Main");
         Hint = Status;
@@ -208,6 +208,13 @@ void UUGCMenuViewModel::Back()
         }
         Settings->Cancel();
     }
+    for (const auto& Section : Sections)
+        if (Section.Route==Page->Route && Section.OnLeave)
+        {
+            Section.OnLeave();
+            if (Router->Top()!=Page) return;
+            break;
+        }
     Status = FText();
     Router->PopTop();
 }

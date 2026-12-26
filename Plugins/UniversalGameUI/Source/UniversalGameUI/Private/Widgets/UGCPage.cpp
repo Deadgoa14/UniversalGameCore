@@ -15,6 +15,8 @@
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Text/STextBlock.h"
 #include "Widgets/SOverlay.h"
+#include "Widgets/Images/SImage.h"
+#include "Engine/Texture2D.h"
 #include "Widgets/SLeafWidget.h"
 #include "Styling/CoreStyle.h"
 #include "Rendering/DrawElements.h"
@@ -208,6 +210,8 @@ void UUGCPage::Render()
     auto* Common=GetOwningLocalPlayer()->GetSubsystem<UCommonInputSubsystem>();
     bool Pad=Common && Common->GetCurrentInputType()==ECommonInputType::Gamepad;
     TSharedRef<SOverlay> Canvas=SNew(SOverlay);
+    const auto* Section=Model->Sections.FindByPredicate([this](const FUGCMenuSection& S){return Route==S.Route;});
+    const bool Conversation=Section && Section->bDialogue;
     if (Home) Canvas->AddSlot()[SNew(SContourField)];
     auto Body=SNew(SVerticalBox);
     if (Game)
@@ -218,13 +222,38 @@ void UUGCPage::Render()
     }
     else
     {
-        const float Width=Settings?1140.f:Home?510.f:900.f;
-        Canvas->AddSlot().HAlign(Home?HAlign_Left:HAlign_Center).VAlign(VAlign_Center).Padding(Home?142.f:0.f,0)
-        [SNew(SBox).WidthOverride(Width)[Body]];
-        Body->AddSlot().AutoHeight().Padding(0,0,0,16)
-        [Label(FText::FromString(Home?TEXT("01    /    GAME  CORE"):Style->Brand.ToUpper()),14,Accent,true)];
-        Body->AddSlot().AutoHeight().Padding(0,0,0,Settings?14:36)
-        [Label(Home?FText::FromString(Style->Brand):Model->Title,Home?59:Modal?27:36,White,true)];
+        if (Conversation)
+        {
+            const auto Color=Section->HeadingColor?Section->HeadingColor():Accent;
+            Canvas->AddSlot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0,0,0,78)
+            [SNew(SBox).WidthOverride(1130)
+                [SNew(SBorder).BorderImage(Solid()).BorderBackgroundColor(Ink.CopyWithNewOpacity(.94f))
+                    .Padding(FMargin(36,20,36,22))[Body]]];
+            auto Line=SNew(SHorizontalBox);
+            if (auto* Texture=Section->Portrait?Section->Portrait():nullptr)
+            {
+                SpeakerBrush.SetResourceObject(Texture);
+                SpeakerBrush.DrawAs=ESlateBrushDrawType::Image;
+                Line->AddSlot().AutoWidth().Padding(0,0,24,0)
+                    [SNew(SBox).WidthOverride(104).HeightOverride(104)[SNew(SImage).Image(&SpeakerBrush)]];
+            }
+            Line->AddSlot().FillWidth(1)[SNew(SVerticalBox)
+                +SVerticalBox::Slot().AutoHeight()[Label(Model->Title,21,Color,true)]
+                +SVerticalBox::Slot().AutoHeight().Padding(0,8,0,13)
+                [SNew(STextBlock).Text(Model->Message).AutoWrapText(true).ColorAndOpacity(White)
+                    .Font(FCoreStyle::GetDefaultFontStyle("Regular",20))]];
+            Body->AddSlot().AutoHeight()[Line];
+        }
+        else
+        {
+            const float Width=Settings?1140.f:Home?510.f:900.f;
+            Canvas->AddSlot().HAlign(Home?HAlign_Left:HAlign_Center).VAlign(VAlign_Center).Padding(Home?142.f:0.f,0)
+            [SNew(SBox).WidthOverride(Width)[Body]];
+            Body->AddSlot().AutoHeight().Padding(0,0,0,16)
+            [Label(FText::FromString(Home?TEXT("01    /    GAME  CORE"):Style->Brand.ToUpper()),14,Accent,true)];
+            Body->AddSlot().AutoHeight().Padding(0,0,0,Settings?14:36)
+            [Label(Home?FText::FromString(Style->Brand):Model->Title,Home?59:Modal?27:36,White,true)];
+        }
         if (Settings)
         {
             auto Tabs=SNew(SHorizontalBox);
@@ -284,7 +313,7 @@ void UUGCPage::Render()
                 [Label(Row.Value,16,Row.bReadOnly?Accent:Row.bEnabled?White:Muted)];
             if (!Row.bReadOnly) Line->AddSlot().AutoWidth().Padding(0,0,12,0)[Button(Label(FText::FromString(Row.bAdjust?TEXT("  >  "):TEXT("  ›  ")),19,Accent,true),1)];
             Body->AddSlot().AutoHeight().Padding(0,2)
-            [SNew(SBox).HeightOverride(Home?68:Settings?43:62)
+            [SNew(SBox).HeightOverride(Home?68:Conversation?44:Settings?43:62)
              [SNew(SBorder).BorderImage(Solid()).Padding(0)
               .BorderBackgroundColor_Lambda([Selected](){return Selected()?FLinearColor(.036f,.132f,.138f):FLinearColor(.019f,.035f,.050f);})[Line]]];
         }
@@ -324,11 +353,11 @@ void UUGCPage::Render()
             [SNew(SBox).HeightOverride(1)[SNew(SBorder).Padding(0).BorderImage(Solid()).BorderBackgroundColor(Muted.CopyWithNewOpacity(.34f))]];
             Body->AddSlot().AutoHeight()[Footer];
         }
-        Body->AddSlot().AutoHeight().Padding(0,15,0,0)[Label(Model->Message,17,Accent)];
+        if (!Conversation) Body->AddSlot().AutoHeight().Padding(0,15,0,0)[Label(Model->Message,17,Accent)];
         auto Hint=UGC::Text(Pad?"PadHint":"Hint");
         if (Settings) Hint=FText::Format(FText::FromString(TEXT("{0}        /        {1}")),Hint,UGC::Text(Pad?"PadTabs":"Tabs"));
         Canvas->AddSlot().HAlign(HAlign_Left).VAlign(VAlign_Bottom).Padding(110,0,0,38)[Label(Hint,14,Muted)];
     }
-    Host->SetContent(SNew(SBorder).Padding(0).BorderImage(Solid()).BorderBackgroundColor(Game?FLinearColor::Transparent:Ink)
+    Host->SetContent(SNew(SBorder).Padding(0).BorderImage(Solid()).BorderBackgroundColor(Game?FLinearColor::Transparent:Conversation?Ink.CopyWithNewOpacity(.20f):Ink)
         [SNew(SScaleBox).Stretch(EStretch::ScaleToFit)[SNew(SBox).WidthOverride(1600).HeightOverride(900)[Canvas]]]);
 }

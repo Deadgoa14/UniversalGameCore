@@ -9,7 +9,7 @@ def expect(path, base=example):
         missing.append(path)
         return False
     return True
-for name in ['UniversalGameCore','UniversalGameUI','UniversalActorPool','UniversalGameData','UniversalAchievements','UniversalHotUpdate']:
+for name in ['UniversalGameCore','UniversalGameUI','UniversalActorPool','UniversalGameData','UniversalAchievements','UniversalHotUpdate','UniversalGameEvents','UniversalInteraction','UniversalDialogue','UniversalQuest']:
     path = f'Plugins/{name}/{name}.uplugin'
     if expect(path,root):
         desc=json.loads((root/path).read_text(encoding='utf-8-sig'))
@@ -46,7 +46,7 @@ if expect('UniversalGameStarter.uproject'):
                 for token in ('ModelViewViewModel','UMVVMViewModelBase','UE_MVVM_', 'FieldNotification', 'Unreal5_8', 'BuildSettingsVersion.V7'):
                     assert token not in contents, f'{token} dependency in {f}'
 if '--bootstrap' not in sys.argv:
-    for path in ['Maps/L_MainMenu.umap','Maps/L_Playground.umap','Input/IMC_Gameplay.uasset','Data/DT_Balance.uasset','Data/DT_Achievements.uasset','Updates/demo.json']:
+    for path in ['Maps/L_MainMenu.umap','Maps/L_Playground.umap','Input/IMC_Gameplay.uasset','Data/DT_Balance.uasset','Data/DT_Achievements.uasset','Updates/demo.json','Story/Q_Beacon.uasset','Story/D_Keeper.uasset','Story/DA_Keeper.uasset','Story/ST_Keeper.uasset']:
         expect('Content/UniversalGameStarter/'+path)
     for path in ['Text/ST_UGC_UI','Audio/SM_UGC_User','UI/WBP_UGC_MainMenu','UI/WBP_UGC_Settings']:
         expect('Content/UniversalGameStarter/Framework/'+path+'.uasset')

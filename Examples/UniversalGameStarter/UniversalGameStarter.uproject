@@ -7,7 +7,7 @@
     {
       "Name": "StarterTools",
       "Type": "Editor",
-      "LoadingPhase": "Default"
+      "LoadingPhase": "PostEngineInit"
     },
     {
       "Name": "UniversalGameStarter",
@@ -72,6 +72,22 @@
     },
     {
       "Name": "StarterPoolDemo",
+      "Enabled": true
+    },
+    {
+      "Name": "UniversalGameEvents",
+      "Enabled": true
+    },
+    {
+      "Name": "UniversalInteraction",
+      "Enabled": true
+    },
+    {
+      "Name": "UniversalDialogue",
+      "Enabled": true
+    },
+    {
+      "Name": "UniversalQuest",
       "Enabled": true
     }
   ],

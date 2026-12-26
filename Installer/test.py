@@ -41,6 +41,9 @@ bp=create('Blueprint')
 original=snapshot(bp)
 invoke(bp,'--engine='+str(run),expect='[V03]')
 invoke(bp,'--components=UniversalHotUpdate',expect='UniversalGameData')
+for name in ['UniversalQuest','UniversalDialogue','UniversalInteraction']:
+    log=invoke(bp,'--components='+name,expect='UniversalGameEvents')
+    assert all(other not in log for other in ['UniversalQuest','UniversalDialogue','UniversalInteraction'] if other!=name)
 invoke(bp,'--components=all','--menu',expect='检查通过')
 assert original==snapshot(bp)
 bad=bp.parent/'Config/DefaultEngine.ini'

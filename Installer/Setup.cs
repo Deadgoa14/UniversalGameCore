@@ -18,14 +18,16 @@ internal sealed partial class Setup
 {
     public const string Core="UniversalGameCore", UI="UniversalGameUI", Data="UniversalGameData",
         Hot="UniversalHotUpdate", Pool="UniversalActorPool", Achievements="UniversalAchievements";
-    public static readonly string[] Names={Core,UI,Pool,Data,Achievements,Hot};
-    public const string Version="1.0.0";
+    public const string Events="UniversalGameEvents",Interaction="UniversalInteraction",Dialogue="UniversalDialogue",Quest="UniversalQuest";
+    public static readonly string[] Names={Core,UI,Pool,Data,Achievements,Hot,Events,Interaction,Dialogue,Quest};
+    public const string Version="1.1.0";
     static readonly Encoding Utf=new UTF8Encoding(false,true);
     static readonly JavaScriptSerializer Json=new JavaScriptSerializer {MaxJsonLength=16777216};
     readonly Dictionary<string,byte[]> Resources=new Dictionary<string,byte[]>(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string,byte[]> Changes=new Dictionary<string,byte[]>(StringComparer.OrdinalIgnoreCase);
     readonly Dictionary<string,byte[]> Before=new Dictionary<string,byte[]>(StringComparer.OrdinalIgnoreCase);
     readonly HashSet<string> Selected=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<string,string> UpgradeHashes;
     readonly Action<string> Log;
     string Root, Project, Engine, Target, Name, Module, VersionUE;
     bool Auto;
@@ -70,6 +72,7 @@ internal sealed partial class Setup
                     Resources.Add(key,bytes);
                 }
             }
+            UpgradeHashes=Json.Deserialize<Dictionary<string,string>>(Default("UpgradeHashes"));
             Require(Resources.Count==hashes.Count,"F03","安装包缺少文件，请重新下载。");
         }
     }
@@ -108,7 +111,15 @@ internal sealed partial class Setup
         if (old!=null && old.SequenceEqual(data)) return;
         if (old!=null)
         {
-            Require(merge && Before.ContainsKey(rel) && Before[rel].SequenceEqual(old),"F05","已有不同版本或被修改的文件，未覆盖 "+rel);
+            // 只迁移已知未修改的 1.0 文件。自定义资产或源码仍保持冲突保护。
+            bool original=false;
+            if (!merge && UpgradeHashes.TryGetValue(rel,out var expected))
+            {
+                using(var sha=SHA256.Create())
+                    original=BitConverter.ToString(sha.ComputeHash(old)).Replace("-","").Equals(expected,StringComparison.OrdinalIgnoreCase);
+                if(original)Log("备份并升级原版文件  "+rel);
+            }
+            Require(original || (merge && Before.ContainsKey(rel) && Before[rel].SequenceEqual(old)),"F05","已有不同版本或被修改的文件，未覆盖 "+rel);
             Require(!File.GetAttributes(path).HasFlag(FileAttributes.ReadOnly),"F06","请先签出或解除只读 "+rel);
         }
         Before[rel]=old;
@@ -185,6 +196,7 @@ internal sealed partial class Setup
         Selected.UnionWith(names);
         Selected.Add(Core);
         if(Selected.Contains(Hot))Selected.Add(Data);
+        if(Selected.Contains(Quest)||Selected.Contains(Dialogue)||Selected.Contains(Interaction))Selected.Add(Events);
         Require(Selected.All(x=>Names.Contains(x)),"P08","存在未知组件。");
         Auto=auto && Selected.Contains(UI);
         Log("组件  "+string.Join(" · ",Names.Where(Selected.Contains)));

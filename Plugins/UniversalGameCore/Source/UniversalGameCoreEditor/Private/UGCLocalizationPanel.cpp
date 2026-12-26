@@ -1,3 +1,4 @@
+#include "UGCTextTools.h"
 #include "UGCLocalization.h"
 #include "Config/UGCDeveloperSettings.h"
 #include "Internationalization/StringTable.h"
@@ -322,3 +323,28 @@ bool FUGCLocPanelTest::RunTest(const FString&)
     return true;
 }
 #endif
+
+/** @param Key 稳定的剧情键。 @param Location 来源资产。 @param Text 仅在表内已有条目时替换。 */
+bool UGCLoc::OfferText(const FString& Key,const FString& Location,FText& Text)
+{
+    auto& A=Assistant();
+    A.Sync();
+    if (Text.IsEmpty() || Text.IsFromStringTable()) return false;
+    auto* Asset=A.Table();
+    if (Asset && Asset->GetStringTable()->FindEntry(FTextKey(Key)))
+    {
+        Text=FText::FromStringTable(Asset->GetStringTableId(),Key);
+        A.Seen.Add(Key);
+        return true;
+    }
+    const auto* Source=FTextInspector::GetSourceString(Text);
+    A.Record(Key,Source?*Source:Text.ToString(),Location);
+    return false;
+}
+
+/** 打开项目字符串表的待处理列表，保留手动审核步骤。 */
+void UGCLoc::ReviewCandidates()
+{
+    Assistant().Save();
+    OpenWindow();
+}

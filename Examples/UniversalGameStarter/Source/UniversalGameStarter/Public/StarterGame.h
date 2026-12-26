@@ -5,6 +5,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Save/UGCSaveSubsystem.h"
 #include "ViewModels/UGCSettingsViewModel.h"
+#include "UGStory.h"
 #include "StarterGame.generated.h"
 
 /** 宿主自己的数据类型。核心插件不引用这些类。 */
@@ -65,6 +66,10 @@ public:
 private:
     /** 为当前本地玩家注册已启用的功能页，避免核心插件反向依赖宿主。 */
     void RegisterFeatures();
+    /** 接入示例独有的对话、日志和历史页面。 */
+    void RegisterStory();
+    UFUNCTION()
+    void RefreshDialogue();
     /** 在 HUD 短暂显示第一次解锁的成就名。
      * @param Id 来自成就表的行名。
      */
@@ -116,6 +121,14 @@ private:
      */
     void Action(const struct FInputActionInstance& Instance);
     void UpdateCrystal();
+    void CreateKeeper();
+    FText StoryHint();
+    UPROPERTY(Transient)
+    TObjectPtr<class UUGInteraction> Keeper;
+    UFUNCTION()
+    void TalkToKeeper(AActor* User);
+    UFUNCTION()
+    void OnStoryEvent(const struct FUGStoryEvent& Event);
     UPROPERTY()
     TObjectPtr<class USpringArmComponent> Boom;
     UPROPERTY()

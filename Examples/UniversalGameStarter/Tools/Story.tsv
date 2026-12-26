@@ -1,0 +1,22 @@
+Keeper	Lantern keeper	守灯人
+Title	Light the beacon	点亮灯塔
+Offer	The beacon has gone dark. Will you bring back the blue crystal?	灯塔熄灭了。你愿意帮我找回蓝色水晶吗？
+Yes	I will find the crystal.	我去找水晶。
+No	Maybe later.	我再想想。
+Accepted	Follow the blue glow, then return to me.	沿蓝光寻找水晶，找到后回来交给我。
+Waiting	The beacon still needs that crystal.	灯塔还等着那颗水晶。
+Submit	Give the crystal to the keeper?	将水晶交给守灯人吗？
+Give	Hand over the crystal	交付水晶
+Reward	The beacon shines again. Here are 100 coins.	灯塔重新亮起了。收下这 100 枚金币吧。
+Done	Thanks to you, the ships can find their way home.	多亏了你，船只又能找到回家的路了。
+Next	Continue	继续
+Journal	Quest journal	任务日志
+History	Conversation history	对话历史
+Talk	Talk to the keeper	与守灯人对话
+Search	Collect the crystal	收集水晶
+Return	Return to the keeper	返回守灯人处
+Finished	Completed	已完成
+Coins	Coins	金币
+OfferHint	Visit the keeper by the amber lantern	拜访琥珀色灯笼旁的守灯人
+Abandon	Abandon quest	放弃任务
+EmptyLog	No conversations yet	暂无对话

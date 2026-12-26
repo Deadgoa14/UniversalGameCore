@@ -5,6 +5,6 @@ public class StarterTools : ModuleRules
     public StarterTools(ReadOnlyTargetRules Target) : base(Target)
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-        PrivateDependencyModuleNames.AddRange(new[] {"Core","CoreUObject","Engine","UnrealEd","InputCore","EnhancedInput","AssetRegistry"});
+        PrivateDependencyModuleNames.AddRange(new[] { "UniversalGameEvents", "UniversalInteraction", "UniversalDialogue", "UniversalQuest", "Core","CoreUObject","Engine","UnrealEd","InputCore","EnhancedInput","AssetRegistry","GameplayTags"});
     }
 }

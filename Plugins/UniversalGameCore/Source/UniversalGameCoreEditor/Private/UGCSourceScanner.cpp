@@ -175,7 +175,7 @@ void FAssistant::Scan()
     Scanned = Sorted.Num() > 0 && Failed == 0;
     if (Scanned)
         for (auto It = Pending.CreateIterator(); It; ++It)
-            if (!It.Value().Dynamic && !It.Value().Edited) It.RemoveCurrent();
+            if (!It.Value().Dynamic && !It.Value().Edited && !It.Value().Location.StartsWith(TEXT("Asset "))) It.RemoveCurrent();
     auto* Asset = Table();
     if (Asset)
         for (auto It=Pending.CreateIterator(); It; ++It)

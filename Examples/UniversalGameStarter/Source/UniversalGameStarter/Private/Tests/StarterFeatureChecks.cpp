@@ -69,7 +69,7 @@ static bool CheckAccounts(UUAchievements* Service)
         Service->RecordProgress("Trailblazer", 2, {}))
         return false;
     Service->SetProvider(nullptr);
-    return Service->List().Num() == 4 && Status(Service, "Veteran").Value == 0;
+    return Service->List().Num() == 5 && Status(Service, "Veteran").Value == 0;
 }
 #endif
 
@@ -146,7 +146,7 @@ bool AfterPickup(UWorld* World, UUGCMenuViewModel* Menu)
 {
 #if STARTER_WITH_UNIVERSALACHIEVEMENTS
     auto* Service = World->GetGameInstance()->GetSubsystem<UUAchievements>();
-    if (!Status(Service, "FirstRun").bUnlocked || !Status(Service, "GemHunter").bUnlocked ||
+    if (!Status(Service, "FirstRun").bUnlocked || !Status(Service, "GemHunter").bUnlocked || !Status(Service, "BeaconKeeper").bUnlocked ||
         Status(Service, "Veteran").Value != 1)
         return false;
     Menu->Invoke("UI.Page.Achievements");

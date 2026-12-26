@@ -34,6 +34,12 @@ struct FUGCMenuSection
 {
     FGameplayTag Route;
     bool bShowInPause = false;
+    bool bShowOnMain = true;
+    /** 对话样式不依赖具体剧情插件，宿主仅需提供说话者颜色与立绘。 */
+    bool bDialogue = false;
+    TFunction<class UTexture2D*()> Portrait;
+    TFunction<FLinearColor()> HeadingColor;
+    TFunction<void()> OnLeave;
     TFunction<FText()> Title;
     TFunction<void(TArray<FUGCRow>&, FText&)> Build;
     TFunction<void(FName)> Execute;

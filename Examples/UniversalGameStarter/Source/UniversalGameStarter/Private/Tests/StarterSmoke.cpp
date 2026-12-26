@@ -1,5 +1,7 @@
 #if !UE_BUILD_SHIPPING
 #include "StarterGame.h"
+#include "UGQuest.h"
+#include "UGDialogue.h"
 #include "Routing/UGCUISubsystem.h"
 #include "Routing/UGCUISettings.h"
 #include "ViewModels/UGCMenuViewModel.h"
@@ -56,7 +58,7 @@ static void Start()
         return;
     const double Started = FPlatformTime::Seconds();
     FTSTicker::GetCoreTicker().AddTicker(
-        FTickerDelegate::CreateLambda([Started, Step = 0, OldMode = -1, TrialStart = 0.0](float) mutable {
+        FTickerDelegate::CreateLambda([Started, Step = 0, OldMode = -1, TrialStart = 0.0, MixWait = 0](float) mutable {
             const auto Fail = [](const TCHAR* Why) {
                 UE_LOG(LogTemp, Error, TEXT("UGC_SMOKE_FAIL %s"), Why);
                 FPlatformMisc::RequestExitWithStatus(false, 1);
@@ -243,11 +245,34 @@ static void Start()
                 Step = 22;
                 return true;
             case 5:
+                // 等待换图后的音频线程处理 50ms 淡入，保持原有增益断言及有界超时。
+                if (!CheckMix(W,.7f,.7f,.7f))
+                {
+                    if (++MixWait<=2) return true;
+                    return Fail(TEXT("audio after map travel"));
+                }
+                MixWait=0;
                 if (!StarterChecks::DuringPlay(W))
                     return Fail(TEXT("update applied outside menu"));
-                if (!CheckMix(W, .7f, .7f, .7f))
-                    return Fail(TEXT("audio after map travel"));
                 Shot(TEXT("Arena"));
+                Step = 50;
+                return true;
+            case 50:
+                UGameplayStatics::GetPlayerPawn(W,0)->SetActorLocation(FVector(-320,0,54));
+                Send(EKeys::Q);
+                Step=51;
+                return true;
+            case 51:
+                if (!UI->Top()->IsRoute("UI.Page.Keeper") || VM->Rows.Num()!=3) return Fail(TEXT("keeper choices"));
+                Shot(TEXT("Keeper"));
+                Step=54;
+                return true;
+            case 54:
+                Send(EKeys::Enter);
+                if (W->GetGameInstance()->GetSubsystem<UUGQuestService>()->GetRecord("Beacon").State!=EUGQuestState::Active)
+                    return Fail(TEXT("accept quest"));
+                Send(EKeys::Enter);
+                if (!UI->Top()->IsRoute("UI.State.Playing")) return Fail(TEXT("dialogue focus"));
                 Step = 26;
                 return true;
             case 26: {
@@ -260,7 +285,30 @@ static void Start()
             }
             case 12: {
                 FSlateApplication::Get().ProcessKeyUpEvent(FKeyEvent(EKeys::Q, FModifierKeysState(), 0, false, 0, 0));
+                if (W->GetGameInstance()->GetSubsystem<UUGQuestService>()->GetRecord("Beacon").State!=EUGQuestState::Ready)
+                    return Fail(TEXT("crystal quest progress"));
+                UGameplayStatics::GetPlayerPawn(W,0)->SetActorLocation(FVector(-320,0,54));
+                Step=53;
+                return true;
+            case 53:
+                Send(EKeys::Q);
+                Step=52;
+                return true;
+            case 52:
+                if (!UI->Top()->IsRoute("UI.Page.Keeper")) return Fail(TEXT("quest hand-in"));
+                Send(EKeys::Enter);
+                Send(EKeys::Enter);
+                if (W->GetGameInstance()->GetSubsystem<UUGStoryBus>()->ReadValue("Coins")!=100 ||
+                    W->GetGameInstance()->GetSubsystem<UUGQuestService>()->Submit("Beacon")) return Fail(TEXT("reward once"));
+                UGameplayStatics::GetPlayerPawn(W,0)->SetActorLocation(FVector(130,0,54));
                 UI->TogglePause();
+                VM->Invoke("UI.Page.QuestLog");
+                if (!UI->Top()->IsRoute("UI.Page.QuestLog")) return Fail(TEXT("quest journal"));
+                Shot(TEXT("QuestLog"));
+                Step=55;
+                return true;
+            case 55:
+                VM->Back();
                 if (Deep)
                 {
                     VM->Invoke("Settings");
@@ -345,13 +393,22 @@ static void Start()
                 return true;
             case 8: {
                 if (!CheckMix(W, .7f, .7f, .7f))
+                {
+                    if (++MixWait<=2) return true;
                     return Fail(TEXT("audio after load"));
+                }
+                MixWait=0;
                 auto* Pawn = UGameplayStatics::GetPlayerPawn(W, 0);
                 if (!Pawn || !Saves->GetProgress<UStarterSaveGame>() ||
                     !Pawn->GetActorLocation().Equals(FVector(130, 0, 54), 1))
                     return Fail(TEXT("restore"));
                 if (!Saves->GetProgress<UStarterSaveGame>()->Collected.Contains("Crystal_01"))
                     return Fail(TEXT("pickup input"));
+                if (W->GetGameInstance()->GetSubsystem<UUGStoryBus>()->ReadValue("Coins")!=100 ||
+                    W->GetGameInstance()->GetSubsystem<UUGQuestService>()->GetRecord("Beacon").State!=EUGQuestState::Completed ||
+                    !W->GetGameInstance()->GetSubsystem<UUGDialogueService>()->History().Completed.Contains("Keeper"))
+                    return Fail(TEXT("story persistence"));
+                UE_LOG(LogTemp,Display,TEXT("UGC_STORY_PASS Beacon completed / Coins 100 / Keeper history"));
                 Shot(TEXT("Playground"));
                 break;
             }
@@ -376,7 +433,7 @@ static void Start()
                 FPlatformMisc::RequestExit(false);
                 return false;
             }
-            Step = Step == 27 ? 11 : Step == 30 ? 4 : Step == 26 ? 12 : Step == 12 ? 6 : Step + 1;
+            Step = Step == 27 ? 11 : Step == 30 ? 4 : Step == 26 ? 12 : Step == 55 ? 6 : Step + 1;
             return true;
         }),
         .8f);

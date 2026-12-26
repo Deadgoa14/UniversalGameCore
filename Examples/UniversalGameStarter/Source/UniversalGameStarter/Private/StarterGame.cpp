@@ -1,4 +1,6 @@
 #include "StarterGame.h"
+#include "UGInteraction.h"
+#include "UGDialogue.h"
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/AudioComponent.h"
@@ -63,6 +65,7 @@ void AStarterController::BeginPlay()
         return;
     GetLocalPlayer()->GetSubsystem<UUGCUISubsystem>()->StartUI();
     RegisterFeatures();
+    RegisterStory();
     if (auto* Sound = LoadObject<USoundBase>(nullptr, TEXT("/Game/UniversalGameStarter/Audio/Ambience.Ambience")))
         Music = UGameplayStatics::SpawnSound2D(this, Sound);
 }
@@ -74,6 +77,7 @@ void AStarterController::EndPlay(const EEndPlayReason::Type Reason)
 {
     if (auto* GI = GetGameInstance())
     {
+        if (auto* D=GI->GetSubsystem<UUGDialogueService>()) D->OnChanged.RemoveAll(this);
         if (auto* Saves = GI->GetSubsystem<UUGCSaveSubsystem>())
             Saves->OnNewGame.RemoveAll(this);
 #if STARTER_WITH_UNIVERSALACHIEVEMENTS
@@ -126,6 +130,7 @@ void AStarterPawn::BeginPlay()
             Crystal = *I;
             break;
         }
+    CreateKeeper();
     Pickup = LoadObject<USoundBase>(nullptr, TEXT("/Game/UniversalGameStarter/Audio/Pickup.Pickup"));
     UpdateCrystal();
 }
@@ -165,9 +170,11 @@ void AStarterPawn::Action(const FInputActionInstance& Instance)
     }
     else if (Name == TEXT("Interact"))
     {
+        if (Keeper && Keeper->Use(this)) return;
         if (!bCollected && Crystal && FVector::Dist2D(GetActorLocation(), Crystal->GetActorLocation()) < PickupRadius)
         {
             bCollected = true;
+            GetGameInstance()->GetSubsystem<UUGStoryBus>()->Send("Story.Collect","Crystal_01",this);
 #if STARTER_WITH_UNIVERSALACHIEVEMENTS
             GetGameInstance()->GetSubsystem<UUAchievements>()->Unlock("GemHunter");
 #endif
@@ -260,7 +267,7 @@ void AStarterPawn::Tick(float Delta)
         return;
     }
     PC->GetLocalPlayer()->GetSubsystem<UUGCUISubsystem>()->SetHUDText(FText::Format(
-        FText::FromString(TEXT("{0}     /     {1}")), UGC::Text(bCollected ? "Collected" : "Goal"), Controls));
+        FText::FromString(TEXT("{0}     /     {1}")), StoryHint(), Controls));
 }
 
 void AStarterPawn::UpdateCrystal()

@@ -9,7 +9,7 @@ out = root/'Releases'
 work = root/'Saved/InstallerBuild'
 for folder in (out,work): folder.mkdir(exist_ok=True,parents=True)
 assert json.loads((sample/'UniversalGameStarter.uproject').read_text())['EngineAssociation']=='5.9'
-payload={}
+payload={'Defaults/UpgradeHashes':(here/'v1.0-files.json').read_bytes()}
 for f,rel in plugin_files(root/'Plugins'):
     payload['Plugins/'+rel.as_posix()]=f.read_bytes()
 for folder in ['Content/UniversalGameStarter/Framework','Content/Localization/UGCore','Config/Localization']:
@@ -29,7 +29,7 @@ for name in ['UIStrings','UserMix','MasterClass','MusicClass','EffectsClass','SF
     payload['Defaults/'+name]=value.encode()
 target=re.search(r'^\+GameTargetsSettings=(.+)$',(sample/'Config/DefaultEditor.ini').read_text(),re.M)[1]
 payload['Defaults/Target']=target.replace('Content/UniversalGameStarter/*','Content/UniversalGameStarter/Framework/*').encode()
-for name in ['UniversalGameCore','UniversalGameUI','UniversalActorPool','UniversalGameData','UniversalAchievements','UniversalHotUpdate']:
+for name in ['UniversalGameCore','UniversalGameUI','UniversalActorPool','UniversalGameData','UniversalAchievements','UniversalHotUpdate','UniversalGameEvents','UniversalInteraction','UniversalDialogue','UniversalQuest']:
     desc=json.loads(payload[f'Plugins/{name}/{name}.uplugin'])
     for mod in desc['Modules']:
         m=mod['Name']

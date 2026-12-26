@@ -37,6 +37,10 @@ internal sealed class Wizard
         Add(Setup.Data,"静态数据","DataTable 注册、缓存和类型化查询",false);
         Add(Setup.Achievements,"成就系统","本地成就、进度记录和平台接口",false);
         Add(Setup.Hot,"数值热更新","签名校验、回滚，自动包含静态数据",false);
+        Add(Setup.Events,"游戏事件","剧情条件、行为、事件总线和共用节点编辑器",false);
+        Add(Setup.Interaction,"场景交互","NPC、道具的交互距离、优先级和条件",false);
+        Add(Setup.Dialogue,"人物对话","角色资料、分支选择、配音与历史记录",false);
+        Add(Setup.Quest,"任务系统","多阶段目标、任务追踪、奖励与存档",false);
         tiles[Setup.Core].IsEnabled=false;
         foreach(var box in tiles.Values){box.Checked+=(s,e)=>Update();box.Unchecked+=(s,e)=>Update();}
         Button("All").Click+=(s,e)=>Select(true);
@@ -79,7 +83,7 @@ internal sealed class Wizard
             }catch(UnauthorizedAccessException){}
         }
         Update();
-        Log("安装器 "+Setup.Version+"   ·   请关闭目标工程。已有同名文件如有差异，安装器会停止并提示。");
+        Log("安装器 "+Setup.Version+"   ·   请关闭目标工程。原版 1.0 文件会备份并升级，遇到自定义同名文件则停止。");
         Log("勾选需要的功能后可直接安装。未选中的已安装组件将保留。");
     }
 
@@ -113,9 +117,12 @@ internal sealed class Wizard
         bool needed=tiles[Setup.Hot].IsChecked==true;
         if(needed)tiles[Setup.Data].IsChecked=true;
         tiles[Setup.Data].IsEnabled=!needed;
+        bool story=tiles[Setup.Dialogue].IsChecked==true || tiles[Setup.Quest].IsChecked==true || tiles[Setup.Interaction].IsChecked==true;
+        if(story)tiles[Setup.Events].IsChecked=true;
+        tiles[Setup.Events].IsEnabled=!story;
         Menu.IsEnabled=tiles[Setup.UI].IsChecked==true;
         if(!Menu.IsEnabled)Menu.IsChecked=false;
-        Get<TextBlock>("Count").Text="已选 "+tiles.Values.Count(x=>x.IsChecked==true)+" / 6";
+        Get<TextBlock>("Count").Text="已选 "+tiles.Values.Count(x=>x.IsChecked==true)+" / "+tiles.Count;
         updating=false;
     }
     void State(string text,bool error=false)

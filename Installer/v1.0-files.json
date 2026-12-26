@@ -1,0 +1,17 @@
+{
+  "Content/Localization/UGCore/UGCore.manifest": "2092ec0ec69f8b016960c1988aa6f35f5ea75c53905db452d5ddf295224c24c7",
+  "Content/Localization/UGCore/en/UGCore.archive": "15aa7f168d6ea831d0567ccf615a5acdb6afbcd966961b7c3106f68bd98863b3",
+  "Content/Localization/UGCore/en/UGCore.locres": "7e77f0244e00e6287c40b715e8e4ae8463ffafbc0b6d400a239ca01e8e6f3c5e",
+  "Content/Localization/UGCore/en/UGCore.po": "e835e54b9657fbdd6c488e6d0737b05d75e5d99e7335dd6016dcaf61eb71654e",
+  "Content/Localization/UGCore/zh-Hans/UGCore.archive": "b8651a580e7687ad3adf9389bb3942a5fab8101181c65f79886a89cd2e8b65be",
+  "Content/Localization/UGCore/zh-Hans/UGCore.locres": "f474378e0119fb0cf41c239030bcbbbaccacf04fb4ce84c5e838d4409545a3ef",
+  "Content/Localization/UGCore/zh-Hans/UGCore.po": "7e18130ed0d72c09b850fc788f3437e91c3bcc5cab6d0f5f8417f1fdbe9fff32",
+  "Plugins/UniversalGameCore/Source/UniversalGameCore/Public/Persistence/UGCGameSave.h": "3633da571dfbc19f403e9dac96231d5b6bce131b5bf27902f963630c48fd8227",
+  "Plugins/UniversalGameCore/Source/UniversalGameCoreEditor/Private/UGCLocalizationPanel.cpp": "5ed8362371bc23233ce3e6ab009bbea9b0f35230ea5688cb1ae71fcf57d83b5d",
+  "Plugins/UniversalGameCore/Source/UniversalGameCoreEditor/Private/UGCSourceScanner.cpp": "03825ea9e1f7ce0e70403c26feed746c4b15725bce295338ea168d1102c2ac4a",
+  "Plugins/UniversalGameUI/Source/UniversalGameUI/Private/ViewModels/UGCMenuViewModel.cpp": "d7f0de93cdc13bb44c9c2a2aa6684d45ded81a83347296ba8c3014fc8aea7883",
+  "Plugins/UniversalGameUI/Source/UniversalGameUI/Private/Widgets/UGCPage.cpp": "f8a742552885fa2c10a27dbab445ee0e0a192ad7aefc937fea9848d0858ebc1b",
+  "Plugins/UniversalGameUI/Source/UniversalGameUI/Public/ViewModels/UGCMenuViewModel.h": "dc24ff3979b7243f94e90c4ecd4953a13cf39d4caaf68938b1a0bcf60c26d5b9",
+  "Plugins/UniversalGameUI/Source/UniversalGameUI/Public/Widgets/UGCPage.h": "ff7643f2e8cf9970877979a36e841584eb60833f3a0bef3966bd83b29e5a4ef3",
+  "Plugins/UniversalGameCore/Source/UniversalGameCore/Private/Settings/UGCSettingsSubsystem.cpp": "19d744ba66715306c889d38fd95274cab967bb0b51f5f69d67d4448f055e55df"
+}

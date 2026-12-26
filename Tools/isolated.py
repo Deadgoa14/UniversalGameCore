@@ -32,7 +32,7 @@ for plugin in (pool,core,'BlankHost'):
     (host/'Saved').mkdir()
     describe(host/'Saved/original.json',digest(host/'Plugins') if plugin=='BlankHost' else digest(source))
     if plugin==core:
-        for dep in ['UniversalGameUI','UniversalGameData','UniversalAchievements','UniversalHotUpdate']:
+        for dep in ['UniversalGameUI','UniversalGameData','UniversalAchievements','UniversalHotUpdate','UniversalGameEvents','UniversalInteraction','UniversalDialogue','UniversalQuest']:
             copy(root/'Plugins'/dep,host/'Plugins'/dep)
         copy(sample/'Tools/Tables',host/'Tools/Tables')
         for name in ['Source','Content','Config']: copy(sample/name,host/name)

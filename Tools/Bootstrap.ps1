@@ -63,7 +63,7 @@ if (!(Test-Path $Ready)) {
     }
     & $Python "$PSScriptRoot\sounds.py"
     if ($LASTEXITCODE) { throw 'Audio source generation failed' }
-    foreach ($Step in @('seed','content','arena_art','examples','features')) {
+    foreach ($Step in @('seed','content','arena_art','examples','features','story')) {
         Invoke-GenerationStep $Step @('-run=pythonscript',"-script=$PSScriptRoot\$Step.py")
     }
     Invoke-GenerationStep 'Gather' @('-run=GatherText','-config=Config/Localization/UGCore_Gather.ini;Config/Localization/UGCore_Export.ini')

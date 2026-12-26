@@ -7,7 +7,7 @@ public class UniversalGameStarter : ModuleRules
     public UniversalGameStarter(ReadOnlyTargetRules Target) : base(Target)
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-        PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "UniversalGameCore", "UniversalGameUI", "EnhancedInput", "InputCore", "UMG","CommonUI","CommonInput","DeveloperSettings","Slate","SlateCore", "GameplayTags" });
+        PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "UniversalGameCore", "UniversalGameUI", "EnhancedInput", "InputCore", "UniversalGameEvents","UniversalInteraction","UniversalDialogue","UniversalQuest","UMG","CommonUI","CommonInput","DeveloperSettings","Slate","SlateCore", "GameplayTags" });
         // Only the sample host wires optional gameplay modules into its own character and menus.
         var Project = JsonObject.Read(Target.ProjectFile!);
         foreach (var Feature in new[] { "UniversalGameData", "UniversalAchievements", "UniversalHotUpdate" })
